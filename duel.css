@@ -1,0 +1,99 @@
+#choices{gap:.87vh;top:65.5%}
+#choices .brush{aspect-ratio:4.96}
+#versus::before{background:#201812;transform:rotate(.55deg) scaleX(-1)}
+#versus{font-size:clamp(18px,min(1.86vw,3.32vh),43px)}
+#versus svg{width:1.12em;height:1.12em}
+#choices .minor{margin-top:.3vh}
+#panel .duelFaces{display:flex;align-items:center;justify-content:center;gap:min(6vw,32px);margin:1em auto;color:var(--ink)}
+.duelFaces>div{font:900 clamp(16px,1.5vw,20px) var(--serif);display:grid;justify-items:center;gap:6px}
+.duelFaces .portrait{display:block;width:clamp(52px,min(12vh,23vw),118px);border:2px solid #39261a;outline:1px solid #f9dcad;border-radius:50%;box-shadow:1px 3px 3px #26150740}
+.duelFaces .cast0{transform:scaleX(-1)}
+.duelFaces>i{color:#a12d18;font:italic 900 28px Georgia,serif}
+#panel .sides{margin:1em 0 0;display:flex;gap:10px;justify-content:center}
+#panel .sides button{flex:1;border:1px solid #593623;padding:12px 4px;font-weight:750;background:#fff4dd52}
+#panel .sides button:hover{color:#fff1dd;background:var(--ink)}
+#panel .roomline,#roomInput,#inviteCode{display:block;width:100%;background:#fff6da7a;border-block:1px solid #76492792;padding:12px 0;text-align:center;letter-spacing:.14em;color:#892014;font:900 clamp(25px,4vw,35px) Georgia,serif;user-select:text;-webkit-user-select:text}
+#roomInput{border:1px solid #8e6048;text-transform:uppercase;touch-action:auto;outline-color:var(--red)}
+#roomInput::placeholder{font:700 17px var(--sans);letter-spacing:.05em}
+#panel .lobbyhint{font-size:16px;line-height:1.48;margin:14px 0}
+#panel .keyTable{display:grid;grid-template-columns:auto repeat(5,1fr);font-size:16px;line-height:1.5;grid-row-gap:8px;border-block:1px solid #4d302b50;padding:10px 0;margin:12px 0}
+.keyTable b{font-family:var(--serif);font-weight:900}
+.keyTable strong{color:#992314}
+#panel .roomURL{border:1px solid #8d6651;background:#fff7e180;color:#271a14;font-size:15px;padding:10px;width:100%;margin-top:12px;user-select:text;-webkit-user-select:text}
+#panel .tip{font-size:15px;color:#724025;line-height:1.5;margin:12px 0}
+#panel .pending{color:#8c2b1a;font-weight:700;font-size:17px;min-height:1.4em}
+#panel .pending:before{content:'';display:inline-block;width:8px;height:8px;vertical-align:2px;background:currentColor;transform:rotate(45deg);margin-right:10px;animation:pulse 1s alternate infinite}
+@keyframes pulse{from{opacity:.3}to{opacity:1}}
+#duelClock{position:absolute;left:50%;transform:translateX(-50%);top:2.9vh;text-align:center;color:var(--paper);filter:drop-shadow(0 1px 3px #160c05)}
+#duelClock>div{display:flex;align-items:center;justify-content:center;line-height:1;gap:1.1vw;font:900 clamp(17px,2vw,38px) Georgia}
+#duelClock strong{font-size:1.58em;line-height:1.06;font-variant-numeric:tabular-nums;background:#241811eb;padding:.1em .28em;border-inline:1px solid #cd9e69}
+#duelClock b{color:#ffcd73;text-shadow:0 2px 2px #000;font-size:1.06em}
+#duelClock small{display:block;margin-top:.32em;font:bold clamp(14px,1.15vw,24px) var(--serif);white-space:nowrap}
+#game[data-versus] #tools{top:calc(4.5vh + clamp(64px,5.8vw,116px));transform:translateX(50%)}
+#game[data-versus] #pause{width:clamp(32px,2.7vw,50px);font-size:14px}
+#game[data-versus] header strong{font-size:1.13em}
+#game[data-versus] .foe .rage{transform:skewX(14deg) scaleX(-1)}
+#game[data-versus] .meters :is(#danger,#ready){font-size:max(13px,.86em)}
+#game[data-versus] .stats{width:min(34vw,500px)}
+#game[data-versus] #chain{top:23%}
+#game[data-versus=local] #touch{display:none}
+#game[data-versus=local] #hints{display:flex;gap:4vw;bottom:2.5vh;text-shadow:0 2px 2px #000;font-size:clamp(12px,1.13vw,22px)}
+#game[data-versus=local] #hints>div{display:flex;gap:.8em;align-items:center}
+#game[data-versus=local] #hints b{font:bold 1.15em var(--serif);color:var(--gold)}
+#game[data-versus=local] kbd{height:1.66em;min-width:1.62em}
+@media (max-aspect-ratio:4/5){
+ #choices{top:69.5%;gap:.8vh}
+ #versus{font-size:clamp(18px,4.9vw,2.95vh)}
+}
+@media(max-width:850px){
+ #game[data-versus=local] #hints{flex-direction:column;gap:.44em}
+ #game[data-versus] .stats{width:35vw}
+ #game[data-versus] header strong{font-size:14px}
+ #game[data-versus] #tools{top:calc(3.7vh + 60px)}
+}
+@media(max-width:650px){
+ #game[data-versus] .portrait{display:none}
+ #game[data-versus] .stats{width:36vw}
+ #game[data-versus] #duelClock{top:2.3vh}
+ #game[data-versus] #duelClock>div{gap:5px;font-size:16px}
+ #game[data-versus] #duelClock strong{font-size:22px}
+ #game[data-versus] #duelClock small{font-size:13px}
+ #game[data-versus] #tools{top:calc(2.3vh + 51px)}
+ #game[data-versus] header span{font-size:11px}
+ #game[data-versus] header strong{font-size:13px}
+ #panel .keyTable{font-size:14px}
+}
+@media (max-height:490px) and (orientation:landscape){
+ #choices{top:65%;gap:.34vh;width:45vh}
+ #versus{font-size:4.5vh}
+ #panel .duelFaces{margin:6px auto}
+ #panel .duelFaces .portrait{width:48px}
+ #panel .keyTable{margin:4px 0;padding:6px 0;grid-row-gap:3px}
+ #panel .lobbyhint,#panel .pending,#panel .tip{margin:5px auto;font-size:14px}
+ #game[data-versus] #duelClock{top:9px}
+ #game[data-versus] #duelClock strong{font-size:22px}
+ #game[data-versus] #duelClock small{margin-top:2px;font-size:13px}
+ #game[data-versus] #tools{top:58px}
+ #game[data-versus=local] #hints{bottom:1vh;gap:.25em}
+ #game[data-versus] #banner{top:28%}
+}
+@media (max-width:365px){#panel .keyTable{font-size:12px}#game[data-versus] header span{font-size:10px}#game[data-versus] header strong{font-size:12px}}
+@media (max-width:440px){
+ #game[data-versus] .stats{width:34.5vw}
+ #game[data-versus] #duelClock>div{gap:3px}
+ #game[data-versus] header span{font-size:11px;white-space:nowrap}
+ #game[data-versus] header strong{font-size:clamp(12px,3.6vw,14px)}
+ #panel .duelFaces{gap:3.7vw}
+ .duelFaces>div{font-size:15px}
+ #inviteCode{font-size:clamp(23px,6.9vw,30px);letter-spacing:.08em}
+}
+@media (max-width:360px){
+ #game[data-versus] header span{font-size:10px}
+ #game[data-versus] #duelClock strong{font-size:20px}
+ #game[data-versus] .stats{width:34vw}
+ #panel .duelFaces{gap:2.8vw}
+}
+@media (min-aspect-ratio:4/5) and (max-aspect-ratio:1.35){
+ .logoArea{top:12%}
+ #choices{top:64%}
+}

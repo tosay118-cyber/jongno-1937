@@ -5,15 +5,16 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
   <meta name="theme-color" content="#201813">
   <title>종로의 주먹 · 1937</title>
-  <meta name="description" content="1937년 경성, 인력거꾼 강태오가 사라진 곗돈을 쫓는다. 종로 골목을 누비는 1인용 액션 게임.">
+  <meta name="description" content="1937년 경성 골목에서 친구와 일대일로 겨뤄 보세요. 온라인 초대 대전, 한 PC 대전, 1인 이야기와 연속 대련.">
   <meta property="og:title" content="종로의 주먹 · 1937">
-  <meta property="og:description" content="종로 시장에서 명월극장까지. 당신의 주먹으로 상인들의 곗돈을 되찾으세요.">
+  <meta property="og:description" content="친구와 실시간으로 겨루는 종로 골목의 주먹 대결. 한 판 60초, 두 판을 먼저 따내면 승리합니다.">
   <meta property="og:image" content="https://tosay118-cyber.github.io/jongno-1937/art/cover.webp">
   <link rel="preload" as="image" href="art/cover.webp" media="(orientation:landscape)">
   <link rel="preload" as="image" href="art/title.webp">
   <link rel="icon" type="image/svg+xml" href="seal.svg">
   <link rel="stylesheet" href="game.css">
   <link rel="stylesheet" href="layout.css">
+  <link rel="stylesheet" href="duel.css?v=2">
 </head>
 <body>
  <main id="game" data-scene="home">
@@ -25,6 +26,7 @@
      </div>
      <nav id="choices" aria-label="게임 선택">
        <button class="brush" id="begin"><svg viewBox="0 0 24 24" class="play"><path d="M4 2L21 12 4 22Z" fill="currentColor" stroke="none"/></svg><span id="beginText">게임 시작</span></button>
+       <button class="brush" id="versus"><svg viewBox="0 0 28 24" aria-hidden="true"><circle cx="8" cy="7" r="4"/><circle cx="21" cy="8" r="3"/><path d="M1 21v-2a7 6 0 0 1 14 0v2M17 14c6-2 10 1 10 6v1"/></svg>친구와 대결</button>
        <div class="minor">
          <button id="arcade"><svg viewBox="0 0 24 24"><path d="M3 10V7a2 2 0 014 0v3-6a2 2 0 014 0v5-6a2 2 0 014 0v6-4a2 2 0 014 0v5c3-.3 3 3 2 5l-3 4v3H7v-3l-4-5z"/><path d="M19 10h-7c-2.5 0-2.5 4 0 4h3l-1 2"/></svg>연속 대련</button><b></b>
          <button id="help"><svg viewBox="0 0 24 24"><path d="M2 5q5-2 10 1 5-3 10-1v15q-5-2-10 1-5-3-10-1zM12 6v15"/></svg>조작법</button>
@@ -36,14 +38,15 @@
    <section id="gameui" hidden>
      <div id="bars">
        <div class="stats" id="leftstats"><div class="portrait cast0"></div>
-         <div class="meters"><header><strong>강태오</strong><span id="life"></span></header><div class="hp"><i id="health"></i></div><div class="rage"><i id="energy"></i></div><span id="ready"></span></div>
+         <div class="meters"><header><strong id="myname">강태오</strong><span id="life"></span></header><div class="hp"><i id="health"></i></div><div class="rage"><i id="energy"></i></div><span id="ready"></span></div>
        </div>
        <div class="stats foe" id="rightstats" hidden><div class="portrait"></div>
-         <div class="meters"><header><strong id="foename"></strong><span id="enemyLife"></span></header><div class="hp"><i id="enemyHealth"></i></div><small id="danger"></small></div>
+         <div class="meters"><header><strong id="foename"></strong><span id="enemyLife"></span></header><div class="hp"><i id="enemyHealth"></i></div><div class="rage" id="rageTwo" hidden><i id="energyTwo"></i></div><small id="danger"></small></div>
        </div>
      </div>
      <div id="task"><div id="where"></div><div id="objective"></div></div>
      <div id="chain" hidden></div>
+     <div id="duelClock" hidden><div><b id="pointsA"></b><strong id="seconds">60</strong><b id="pointsB"></b></div><small id="round"></small></div>
      <div id="banner"></div>
      <div id="prompt" hidden></div>
      <div id="hints"></div>
@@ -74,6 +77,8 @@
  <script src="foley.js"></script>
  <script src="actors.js"></script>
  <script src="combat.js"></script>
- <script src="game.js"></script>
+ <script src="link.js?v=2"></script>
+ <script src="versus.js?v=2"></script>
+ <script src="game.js?v=2"></script>
 </body>
 </html>
