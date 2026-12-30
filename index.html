@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+  <meta name="theme-color" content="#201813">
+  <title>종로의 주먹 · 1937</title>
+  <meta name="description" content="1937년 경성, 인력거꾼 강태오가 사라진 곗돈을 쫓는다. 종로 골목을 누비는 1인용 액션 게임.">
+  <meta property="og:title" content="종로의 주먹 · 1937">
+  <meta property="og:description" content="종로 시장에서 명월극장까지. 당신의 주먹으로 상인들의 곗돈을 되찾으세요.">
+  <meta property="og:image" content="https://tosay118-cyber.github.io/jongno-1937/art/cover.webp">
+  <link rel="preload" as="image" href="art/cover.webp" media="(orientation:landscape)">
+  <link rel="preload" as="image" href="art/title.webp">
+  <link rel="icon" type="image/svg+xml" href="seal.svg">
+  <link rel="stylesheet" href="game.css">
+  <link rel="stylesheet" href="layout.css">
+</head>
+<body>
+ <main id="game" data-scene="home">
+   <section id="home" aria-label="첫 화면">
+     <picture><source media="(max-aspect-ratio: 4/5)" srcset="art/mobile.webp"><img class="cover" src="art/cover.webp" alt=""></picture>
+     <div class="logoArea">
+       <div class="date"><i></i>1937<span></span>경성<i></i></div>
+       <h1><img class="logotype" src="art/title.webp" alt="종로의 주먹"><img class="seal" src="seal.svg" alt=""></h1>
+     </div>
+     <nav id="choices" aria-label="게임 선택">
+       <button class="brush" id="begin"><svg viewBox="0 0 24 24" class="play"><path d="M4 2L21 12 4 22Z" fill="currentColor" stroke="none"/></svg><span id="beginText">게임 시작</span></button>
+       <div class="minor">
+         <button id="arcade"><svg viewBox="0 0 24 24"><path d="M3 10V7a2 2 0 014 0v3-6a2 2 0 014 0v5-6a2 2 0 014 0v6-4a2 2 0 014 0v5c3-.3 3 3 2 5l-3 4v3H7v-3l-4-5z"/><path d="M19 10h-7c-2.5 0-2.5 4 0 4h3l-1 2"/></svg>연속 대련</button><b></b>
+         <button id="help"><svg viewBox="0 0 24 24"><path d="M2 5q5-2 10 1 5-3 10-1v15q-5-2-10 1-5-3-10-1zM12 6v15"/></svg>조작법</button>
+       </div>
+     </nav>
+     <canvas id="motes"></canvas>
+   </section>
+   <canvas id="street" hidden aria-label="종로 거리. 좌우 방향키로 이동하고, 인물에게 다가가면 대화가 시작됩니다."></canvas>
+   <section id="gameui" hidden>
+     <div id="bars">
+       <div class="stats" id="leftstats"><div class="portrait cast0"></div>
+         <div class="meters"><header><strong>강태오</strong><span id="life"></span></header><div class="hp"><i id="health"></i></div><div class="rage"><i id="energy"></i></div><span id="ready"></span></div>
+       </div>
+       <div class="stats foe" id="rightstats" hidden><div class="portrait"></div>
+         <div class="meters"><header><strong id="foename"></strong><span id="enemyLife"></span></header><div class="hp"><i id="enemyHealth"></i></div><small id="danger"></small></div>
+       </div>
+     </div>
+     <div id="task"><div id="where"></div><div id="objective"></div></div>
+     <div id="chain" hidden></div>
+     <div id="banner"></div>
+     <div id="prompt" hidden></div>
+     <div id="hints"></div>
+     <div id="touch">
+       <div class="directions">
+        <button data-key="left" aria-label="왼쪽"><svg viewBox="0 0 24 24"><path d="M16 4L7 12l9 8"/></svg></button>
+        <button data-key="right" aria-label="오른쪽"><svg viewBox="0 0 24 24"><path d="M8 4l9 8-9 8"/></svg></button>
+       </div>
+       <div class="hitkeys"><button data-key="dodge">회피</button><button data-key="guard">방어</button><button data-key="kick">발차기</button><button data-key="punch">주먹</button><button data-key="special">필살</button></div>
+     </div>
+   </section>
+   <section id="talk" hidden>
+     <button id="skip">대화 건너뛰기</button>
+     <button id="speech" aria-label="다음 대사">
+       <div class="portrait"></div>
+       <div class="body"><div class="name"><strong id="name"></strong><span id="job"></span></div><p id="line" aria-live="polite"></p><div class="more"><span id="speechno"></span> <span id="nextlabel">다음</span> <i></i></div></div>
+     </button>
+   </section>
+   <div id="tools">
+     <button id="share" hidden aria-label="게임 링크 공유" title="게임 링크 공유"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><circle cx="5" cy="12" r="3"/><path d="M7.5 10.6l7.9-4.2M7.5 13.4l7.9 4.2"/></svg></button>
+     <button id="sound" aria-label="소리 끄기"><svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3z"/><path class="waves" d="M16.5 8a6 6 0 010 8M19 5a10 10 0 010 14"/><path class="mute" d="M17 9l6 6m0-6-6 6"/></svg></button>
+     <button id="expand" aria-label="전체 화면"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button>
+     <button id="pause" hidden aria-label="일시 정지"><svg viewBox="0 0 24 24"><path stroke-width="3.5" d="M8 5v14M16 5v14"/></svg></button>
+   </div>
+   <section id="shade" hidden><div role="dialog" id="panel" aria-modal="true" aria-labelledby="heading"></div></section>
+   <div id="toast" role="status"></div>
+ </main>
+ <script src="foley.js"></script>
+ <script src="actors.js"></script>
+ <script src="combat.js"></script>
+ <script src="game.js"></script>
+</body>
+</html>
